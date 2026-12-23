@@ -1,0 +1,33 @@
+:root{--green:#0b6e4f;--dark:#14332a;--bg:#f4f8f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:#fff;border-bottom:3px solid var(--green)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--dark)}
+.brand img{width:44px;height:44px;object-fit:contain}
+nav a{margin-left:16px;text-decoration:none;color:var(--dark)}
+nav a[aria-current]{color:var(--green);font-weight:700}
+main{max-width:920px;margin:auto;padding:16px 16px 140px}
+a{color:var(--green)}
+.hero img{width:100%;max-height:380px;object-fit:cover;border-radius:14px}
+.hero{text-align:center}
+.button{display:inline-block;background:var(--green);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+.card{background:#fff;border-radius:14px;padding:20px;margin-top:20px;box-shadow:0 1px 6px #0001}
+.pharmacist{display:flex;gap:20px;align-items:flex-start}
+.pharmacist img{width:160px;height:160px;border-radius:50%;object-fit:cover}
+.role{color:var(--green);font-weight:600;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+input,select{padding:10px;font:inherit;border:1px solid #bcd;border-radius:8px}
+input{flex:1;min-width:200px}
+#list{list-style:none;padding:0}
+#list li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:10px}
+#list img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+#list h3,#list p{margin:0}
+.info{flex:1;min-width:0}
+.side{text-align:right;display:flex;flex-direction:column}
+.in{color:var(--green)}.out{color:#b3261e}
+.note{font-size:.85rem;opacity:.75}
+.float{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:12px}
+.float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 10px #0004}
+.float svg{width:28px;height:28px}
+.wa{background:#25d366}.call{background:var(--green)}
+@media(max-width:600px){.pharmacist{flex-direction:column;align-items:center;text-align:center}}

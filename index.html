@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img data-src="logo" alt=""><span data-text="name"></span></a>
+  <nav><a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <img data-src="storeImage" alt="Our pharmacy">
+    <div><h1 data-text="name"></h1><p data-text="tagline"></p><a class="button" href="products.html">View products</a></div>
+  </section>
+  <section class="card pharmacist">
+    <img data-src="pharmacist.photo" alt="Head pharmacist">
+    <div>
+      <h2 data-text="pharmacist.name"></h2>
+      <p class="role"><span data-text="pharmacist.title"></span>, <span data-text="pharmacist.qualification"></span></p>
+      <p data-text="pharmacist.about"></p>
+      <p>Registration No: <span data-text="pharmacist.registrationNo"></span><br>Experience: <span data-text="pharmacist.experience"></span></p>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Visit or contact us</h2>
+    <p><b>Address:</b> <span data-text="address"></span></p>
+    <p><b>Hours:</b> <span data-text="hours"></span></p>
+    <p><b>Phone:</b> <a data-link="tel" data-text="phone"></a></p>
+    <p><b>Email:</b> <a data-link="mail" data-text="email"></a></p>
+    <p><b>Drug Licence No:</b> <span data-text="drugLicenceNo"></span></p>
+    <p><a data-link="map" target="_blank" rel="noopener">Get directions</a></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
