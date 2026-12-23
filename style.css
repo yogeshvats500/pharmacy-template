@@ -59,7 +59,7 @@ select{max-width:100%}
   .actions .button{flex:1 1 40%;text-align:center;padding:11px 10px}
   .actions .button:first-child{flex-basis:100%}
   .filters>*{width:100%;flex:none}
-  #sort{display:block}
+  
   .scroll{overflow:visible;background:none}
   table,tbody,tr,td{display:block}
   thead{display:none}
