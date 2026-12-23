@@ -27,6 +27,6 @@ const SITE = {
   whatsapp: "910000000000",
 
   // Product file. Use "data/products.csv" or "data/products.xlsx".
-  dataFile: "data/products.csv",
+  dataFile: "data/Products.csv",
   currency: "₹",
 };
