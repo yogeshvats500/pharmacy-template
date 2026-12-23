@@ -4,17 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pharmacy</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html"><img data-src="logo" alt=""><span data-text="name"></span></a>
-  <nav><a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a></nav>
+  <div class="bar">
+    <a class="brand" href="index.html"><img data-src="logo" alt=""><span data-text="name"></span></a>
+    <nav><a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a><a href="index.html#contact">Contact</a></nav>
+  </div>
 </header>
 <main>
   <section class="hero">
     <img data-src="storeImage" alt="Our pharmacy">
-    <div><h1 data-text="name"></h1><p data-text="tagline"></p><a class="button" href="products.html">View products</a></div>
+    <div class="overlay">
+      <h1 data-text="name"></h1><p data-text="tagline"></p>
+      <div class="actions"><a class="button" href="products.html">View products</a><a class="button light" data-link="tel">Call now</a><a class="button light" data-link="wa" target="_blank" rel="noopener">WhatsApp us</a></div>
+    </div>
+  </section>
+  <section class="services">
+    <div class="card"><h3>Prescription medicines</h3><p>Dispensed against a valid prescription.</p></div>
+    <div class="card"><h3>Health and wellness</h3><p>Everyday care, first aid and personal products.</p></div>
+    <div class="card"><h3>Pharmacist advice</h3><p>Ask us how to take your medicines safely.</p></div>
   </section>
   <section class="card pharmacist">
     <img data-src="pharmacist.photo" alt="Head pharmacist">
@@ -25,7 +35,7 @@
       <p>Registration No: <span data-text="pharmacist.registrationNo"></span><br>Experience: <span data-text="pharmacist.experience"></span></p>
     </div>
   </section>
-  <section class="card">
+  <section class="card" id="contact">
     <h2>Visit or contact us</h2>
     <p><b>Address:</b> <span data-text="address"></span></p>
     <p><b>Hours:</b> <span data-text="hours"></span></p>
@@ -36,6 +46,6 @@
   </section>
 </main>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

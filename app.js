@@ -4,6 +4,7 @@ document.querySelectorAll("[data-text]").forEach((el) => (el.textContent = get(e
 document.querySelectorAll("[data-src]").forEach((el) => (el.src = get(el.dataset.src)));
 const links = {
   tel: "tel:" + SITE.phone,
+  wa: "https://wa.me/" + SITE.whatsapp,
   mail: "mailto:" + SITE.email,
   map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SITE.name + ", " + SITE.address),
 };

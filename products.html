@@ -4,26 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Products</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html"><img data-src="logo" alt=""><span data-text="name"></span></a>
-  <nav><a href="index.html">Home</a><a href="products.html" aria-current="page">Products</a></nav>
+  <div class="bar">
+    <a class="brand" href="index.html"><img data-src="logo" alt=""><span data-text="name"></span></a>
+    <nav><a href="index.html">Home</a><a href="products.html" aria-current="page">Products</a><a href="index.html#contact">Contact</a></nav>
+  </div>
 </header>
 <main>
   <h1>Products</h1>
   <div class="filters">
     <input id="search" type="search" placeholder="Search products" aria-label="Search products">
     <select id="category" aria-label="Category"><option value="">All categories</option></select>
+    <select id="sort" aria-label="Sort by"></select>
   </div>
   <p id="status" role="status">Loading products…</p>
   <div class="scroll"><table id="table"></table></div>
   <p class="note">Prices and availability may change. Prescription medicines are sold only against a valid prescription.</p>
 </main>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="products.js?v=2"></script>
+<script src="products.js?v=4"></script>
 </body>
 </html>

@@ -3,7 +3,9 @@ const table = document.getElementById("table");
 const statusEl = document.getElementById("status");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
+const sortBox = document.getElementById("sort"); // shown on phones, where headings are hidden
 let headers = [], rows = [], catCol = -1;
+let sortCol = 0, ascending = true; // products start in A to Z order
 
 function cell(tag, text) {
   const n = document.createElement(tag);
@@ -16,9 +18,23 @@ function render() {
   const shown = rows.filter((r) =>
     (!category.value || r[catCol] === category.value) &&
     r.join(" ").toLowerCase().includes(q));
+  shown.sort((a, b) =>
+    (ascending ? 1 : -1) * a[sortCol].localeCompare(b[sortCol], undefined, { numeric: true, sensitivity: "base" }));
   const head = table.createTHead();
   head.replaceChildren();
-  head.insertRow().append(...headers.map((h) => cell("th", h)));
+  head.insertRow().append(...headers.map((h, i) => {
+    const th = cell("th", "");
+    const button = cell("button", h + (i === sortCol ? (ascending ? " ▲" : " ▼") : ""));
+    button.onclick = () => {
+      ascending = i === sortCol ? !ascending : true;
+      sortCol = i;
+      render();
+    };
+    if (i === sortCol) th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+    th.append(button);
+    return th;
+  }));
+  sortBox.value = sortCol + (ascending ? ":1" : ":0");
   const body = table.tBodies[0] || table.createTBody();
   body.replaceChildren(...shown.map((r) => {
     const tr = document.createElement("tr");
@@ -36,6 +52,7 @@ function render() {
       } else if (/stock|availab/.test(h)) {
         if (/out/i.test(value)) td.className = "out";
       }
+      td.dataset.label = headers[i];
       tr.append(td);
     });
     return tr;
@@ -64,11 +81,17 @@ async function load() {
     headers = cols.map((i) => grid[start]?.[i] || "Column " + (i + 1));
     rows = data.map((r) => cols.map((i) => r[i] || ""));
 
+    // Default sort: the product name column, found by its header.
+    const find = (re) => headers.findIndex((h) => re.test(h));
+    sortCol = Math.max(0, [/name/i, /medicine|product|item|drug/i].map(find).find((i) => i >= 0) ?? 0);
+
     catCol = headers.findIndex((h) => h.toLowerCase() === "category");
     category.hidden = catCol < 0;
     if (catCol >= 0)
       [...new Set(rows.map((r) => r[catCol]).filter(Boolean))].sort()
         .forEach((c) => category.add(new Option(c, c)));
+    headers.forEach((h, i) => sortBox.add(new Option(h + ": A to Z", i + ":1"), null));
+    headers.forEach((h, i) => sortBox.add(new Option(h + ": Z to A", i + ":0"), null));
     render();
   } catch (err) {
     console.error(err);
@@ -77,4 +100,10 @@ async function load() {
 }
 search.addEventListener("input", render);
 category.addEventListener("change", render);
+sortBox.addEventListener("change", () => {
+  const [col, dir] = sortBox.value.split(":");
+  sortCol = Number(col);
+  ascending = dir === "1";
+  render();
+});
 load();

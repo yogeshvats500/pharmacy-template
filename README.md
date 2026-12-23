@@ -13,7 +13,7 @@
 ## Update products
 Edit `data/products.csv` (or upload a new one with the same name). The site updates after GitHub republishes, usually within a few minutes.
 
-Columns: `Name, Category, Price, Description, Stock, Image`. Keep the header row. For a product photo, put it in `images/` and write its file name (for example `ors.jpg`) under Image. File names are case sensitive.
+The table shows every column in your file, with the headers from its first row, so name and order them as you like. A `Category` column adds a filter, and an `Image` column (file names from `images/`, case sensitive) shows photos. Only the first sheet of an Excel file is read.
 
 **To use Excel instead:** save the sheet as `data/products.xlsx` (products on the first sheet) and set `dataFile: "data/products.xlsx"` in `config.js`. Save CSV files as "CSV UTF-8".
 
