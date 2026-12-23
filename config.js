@@ -1,6 +1,6 @@
 // EDIT THIS FILE to put in your own pharmacy details.
 const SITE = {
-  name: "Your Pharmacy Name",
+  name: "Demo Pharmacy",
   tagline: "Genuine medicines, friendly advice",
 
   logo: "images/logo.svg",
@@ -27,6 +27,6 @@ const SITE = {
   whatsapp: "910000000000",
 
   // Product file. Use "data/products.csv" or "data/products.xlsx".
-  dataFile: "data/products.csv",
+  dataFile: "data/Products.csv",
   currency: "₹",
 };
