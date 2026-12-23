@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pharmacy</title>
 <link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 <header>
@@ -35,6 +36,7 @@
       <p>Registration No: <span data-text="pharmacist.registrationNo"></span><br>Experience: <span data-text="pharmacist.experience"></span></p>
     </div>
   </section>
+  <section class="showcase" id="certificates" hidden><h2>Licences and certifications</h2><div class="tiles"></div></section>
   <section class="card" id="contact">
     <h2>Visit or contact us</h2>
     <p><b>Address:</b> <span data-text="address"></span></p>
@@ -44,8 +46,11 @@
     <p><b>Drug Licence No:</b> <span data-text="drugLicenceNo"></span></p>
     <p><a data-link="map" target="_blank" rel="noopener">Get directions</a></p>
   </section>
+  <section class="showcase" id="recognition" hidden><h2>Awards, recognition and memberships</h2><div class="tiles"></div></section>
 </main>
 <script src="config.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="app.js?v=4"></script>
+<script src="home.js"></script>
 </body>
 </html>
