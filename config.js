@@ -7,7 +7,7 @@ const SITE = {
   storeImage: "images/pharmacy.svg",
 
   pharmacist: {
-    name: "Pharmacist Name",
+    name: "Ayush",
     title: "Head Pharmacist",
     qualification: "B.Pharm",
     registrationNo: "XX-00000",
